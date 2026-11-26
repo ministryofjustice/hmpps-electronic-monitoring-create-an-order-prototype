@@ -13,7 +13,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-     <form class="form" action="/licence-update" method="post">
+     <form class="form" action="/v1/submitted-form?monitoringtype2=Trail monitoring&cvl-update=yes&licenceupdate=Yes" method="post">
 
       <h1 class="govuk-heading-l">
   <!--    <span class="govuk-caption-l">Electronic monitoring required</span>-->
@@ -30,7 +30,7 @@
         </ul> -->
 
 
-      <p>Updating this order with the electronic monitoring conditions from the licence will delete all the existing monitoring types and replace them with the ones in the licence.</p>
+      <p>This order has been updated with the electronic monitoring conditions from the licence. The existing monitoring types have been deleted and replaced with the ones from the licence.</p>
 
       
        <p>Before you submit the form, check that all the changes are correct.</p>
@@ -54,7 +54,7 @@
           
         </ul>
 
--->
+
 
 
 
@@ -85,13 +85,13 @@
             }
           ]
           }) }}
-
+-->
 
 
 
            <div class="govuk-button-group">
         {{ govukButton({
-          text: "Save and continue"
+          text: "Continue"
         }) }}
 
 <!--{{ govukButton({
