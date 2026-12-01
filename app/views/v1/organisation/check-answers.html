@@ -245,7 +245,7 @@
 
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">  
 
-          <div class="govuk-summary-list__row">
+ <!--         <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
          What is the Responsible Officer's organisation?
             </dt>
@@ -258,7 +258,9 @@
                 </li>
                 
             </dd>
-          </div>
+          </div>-->
+
+            {% if (data['usertype'] == "Youth user") %}
 
              <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -275,6 +277,8 @@
                 
             </dd>
           </div>
+
+            {% endif %} 
 
      <!--       <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">

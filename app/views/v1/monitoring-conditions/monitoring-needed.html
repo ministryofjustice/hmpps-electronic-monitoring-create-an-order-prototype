@@ -108,6 +108,20 @@
 
            {% endif %}
 
+           {% if (data['cvlgap'] == "true") %}
+
+           {% call govukInsetText({ classes: "govuk-!-margin-0 guidance-panel" }) %}
+               <p>Exclusion and restriction zone  monitoring condition information could be out of date. You will need to check these carefully before submitting.</p>
+               
+              
+            {% endcall %}
+            <br>
+
+  
+
+
+           {% endif %}
+
          
    
 
@@ -253,6 +267,14 @@
 
                    {% endif %} 
 
+                    {% if (data['cvlgap'] == "true") %}
+
+                   <strong class="govuk-tag govuk-tag--blue govuk-!-margin-top-1">
+                    To check
+                  </strong>
+
+                  {% endif %} 
+
 
                 </dd>  
 
@@ -318,7 +340,7 @@
 
           {% else %}
 
-             {% if (data['error'] == "true") %}
+             {% if (data['error'] == "true" or data['cvlgap'] == "true") %}
 
              {{ govukButton({
                 text: "Save and continue",

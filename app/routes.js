@@ -712,7 +712,7 @@ router.post('/specialsquestion', function(request, response) {
     if (specialsquestion == "Yes"){
         response.redirect("/v1/installation/hard-stop?sectionid=About the Notifying and Responsible Organisations")        
     } else {
-        response.redirect("/v1/organisation/region")
+        response.redirect("/v1/organisation/region?officer-org=Probation service")
     }
 })
 

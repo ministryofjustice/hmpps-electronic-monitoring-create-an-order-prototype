@@ -13,7 +13,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-     <form class="form" action="monitoring-needed" method="post">
+     <form class="form" action="monitoring-needed&&cvlgap=false" method="post">
 
  
     <h1 class="govuk-heading-l">
@@ -25,9 +25,10 @@
 
           <p>This licence was approved on 25 October 2026 at 2:34pm.</p> 
 
-          <p>Monitoring conditions from this licence have been automatically copied into your order.</p>
+          {% call govukInsetText() %}
+            Monitoring conditions from this licence have been automatically copied into your order. You will need to check these carefully before submitting.
+          {% endcall %}
 
-        <p>Before you submit the form, check that all the monitoring conditions on the form are correct.</p>
 
 
 
