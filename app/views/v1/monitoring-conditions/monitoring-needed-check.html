@@ -1,0 +1,205 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+ Types of monitoring needed - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+  {%- from "moj/components/alert/macro.njk" import mojAlert -%}
+
+        {{ mojAlert({
+          variant: "warning",
+          title: "Some information could be out of date",
+          dismissible: false,
+          html: 'Some information could be out of date. You must check all the out of date monitoring conditions before you can continue.'
+}) }}
+      
+
+      <div class="moj-page-header-actions">
+          <div class="moj-page-header-actions__title">
+            <h1 class="govuk-heading-l">
+              <span class="govuk-caption-l">Electronic monitoring required</span>
+             Types of monitoring needed
+            </h1>
+          </div>    
+        </div>
+
+       
+           <form class="form" action="/monitoring-list-edit" method="post">
+
+
+          <dl class="govuk-summary-list">
+
+            
+       
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">             
+                  Curfew
+                </dt>
+
+               <div class="govuk-!-margin-left-2">    
+                <dd class="govuk-summary-list__value">
+                  From '05/11/2026' to 05/11/2027
+                </dd>  
+               </div>
+                   
+                <dd class="govuk-summary-list__actions">
+                  <ul class="govuk-summary-list__actions-list">        
+                    <li class="govuk-summary-list__actions-list-item">     
+                     <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> {{ data['monitoringtype'] }}</span></a>      
+                    </li>  
+                     <li class="govuk-summary-list__actions-list-item">
+                    <a class="govuk-link" href="#">Delete<span class="govuk-visually-hidden"> {{ data['monitoringtype'] }}</span></a>
+                    </li>     
+                  </ul>
+                </dd>
+              </div>
+
+       
+
+              <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">
+                    Exclusion zone monitoring
+                    </dt>
+                    <div style="border-left: 5px solid darkorange;">
+                        <div class="govuk-!-margin-left-2">
+                            <dd class="govuk-summary-list__value govuk-!-padding-right-5">
+                              <strong class="govuk-tag govuk-tag--orange govuk-!-margin-top-1 govuk-!-margin-bottom-2"> 
+                                Not yet checked
+                              </strong>
+                             <br>   
+                              {{ data['exclusion-name'] or 'Partners house' }}   <br>
+                              From {{ data['exclusionstart-date'] or '05/11/2026' }} to {{ data['exclusionend-date'] or '05/11/2027' }}
+                            </dd>  
+
+                          </div> 
+                    </div>
+     
+                    <dd class="govuk-summary-list__actions">
+                      <ul class="govuk-summary-list__actions-list">
+                        
+                        <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="#">Check<span class="govuk-visually-hidden"> {{ data['monitoringtype2'] }}</span></a>
+                        </li> 
+                         <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="are-you-sure">Delete<span class="govuk-visually-hidden"> {{ data['monitoringtype2'] }}</span></a>
+                        </li>      
+                      </ul>
+                    </dd>
+              </div>
+
+
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">             
+                      Alcohol monitoring
+                    </dt>
+
+                    <div style="border-left: 5px solid darkorange;">
+                         <div class="govuk-!-margin-left-2">
+                            <dd class="govuk-summary-list__value">
+                              <strong class="govuk-tag govuk-tag--orange govuk-!-margin-top-1 govuk-!-margin-bottom-2"> 
+                                Not yet checked
+                              </strong>
+                             <br>
+                              From '05/11/2026' to 05/11/2027
+                            </dd>  
+                        </div>
+                     </div>   
+               
+                    <dd class="govuk-summary-list__actions">
+                      <ul class="govuk-summary-list__actions-list">     
+                        <li class="govuk-summary-list__actions-list-item">
+                       
+                         <a class="govuk-link" href="#">Check<span class="govuk-visually-hidden"> {{ data['monitoringtype'] }}</span></a>
+                       
+                        </li>  
+                         <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="#">Delete<span class="govuk-visually-hidden"> {{ data['monitoringtype'] }}</span></a>
+                        </li>     
+                      </ul>
+                    </dd>
+              </div>
+
+
+  
+            </dl>
+
+
+
+          {{ govukRadios({
+            classes: "govuk-radios--inline",
+            name: "monitoringtypesquestion",
+            fieldset: {
+              legend: {
+                text: "Are there any other types of monitoring needed for the device wearer?",
+               classes: "govuk-fieldset__legend--s"
+              }
+            },
+            items: [
+           
+              {
+                value: "Yes",
+                text: "Yes"
+              },
+              {
+                value: "No",
+                text: "No"
+              }
+            ]
+          }) }}
+
+       
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+            {% if (data['view'] == 'true') %}
+
+                {{ govukButton({
+                text: "Return to check your answers",
+                href: 'check-answers-view'
+              }) }}
+
+          {% else %}
+
+             {% if (data['error'] == "true" or data['cvlgap'] == "true") %}
+
+             {{ govukButton({
+                text: "Save and continue",
+                disabled: true
+              }) }}
+
+
+
+
+
+              {% else %}
+
+             {{ govukButton({
+                text: "Save and continue"
+              }) }}
+
+               {% endif %}
+
+              {{ govukButton({
+                text: "Save as draft",
+                href: ('../submitted-form' if data['view'] == 'false' else '../new-form' ),
+                classes: "govuk-button--secondary"
+              }) }}
+
+           {% endif %}   
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

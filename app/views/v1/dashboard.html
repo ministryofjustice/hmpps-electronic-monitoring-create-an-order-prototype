@@ -45,20 +45,44 @@
 
     {{ mojSubNavigation({
         label: "Sub navigation",
-        items: [{
+        items: [
+        {
           text: "Search for a form",
-          href: "dashboard",
+          href: "#",
           active: true
-        }, {
-          text: "Draft forms",
-          href: "dashboard2"
-          
-
-        }]
+        },
+        {
+          text: "My forms",
+          href: "dashboard2?searchresults=false&search=" 
+        },
+        {
+          text: "My teams forms",
+          href: "dashboard3?searchresults=false&search="
+        }
+        ]
       }) }}
 
 
      {% include "/includes/search.html" %}
+
+{% elseif (data['usertype'] == "Court user") %}
+    
+
+      {{ mojSubNavigation({
+        label: "Sub navigation",
+        items: [{
+          text: "My forms",
+          href: "#1",
+          active: true
+        }, 
+        {
+          text: "Search for a form",
+          href: "dashboard2?searchresults=false&search="
+        }]
+      }) }}
+
+
+  {% include "/includes/draft.html" %}
 
 
 {% else %}
@@ -67,10 +91,15 @@
       {{ mojSubNavigation({
         label: "Sub navigation",
         items: [{
-          text: "Draft forms",
+          text: "My forms",
           href: "#1",
           active: true
-        }, {
+        }, 
+        {
+          text: "My teams forms",
+          href: "dashboard3"
+        },
+        {
           text: "Search for a form",
           href: "dashboard2?searchresults=false&search="
         }]

@@ -680,9 +680,9 @@
             title: {
               text: "Electronic monitoring required"
             },
-            href: ("monitoring-conditions/check-answers-view"),
+            href: ("monitoring-conditions/check-answers-view" if data['section-4-complete'] == 'true' else "monitoring-conditions/monitoring-needed-check"),
             classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'Yes'),
-            status: (completedStatus if data['section-4-complete'] == 'true' else tocheckStatus)
+            status: (completedStatus if data['section-4-complete'] == 'true' else incompleteStatus)
           },
           {
             title: {
@@ -695,7 +695,7 @@
             title: {
               text: "Additional documents"
             },
-            href: ("attachments/check-answers-view" if data['section-5-complete'] == 'true' else "attachments/check-licence"),
+            href: ("attachments/check-answers-view" if data['section-5-complete'] == 'true' else "attachments/licence"),
             classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'Yes'),
            status: ( completedSectionStatus if data['section-5-complete'] == 'true' else incompleteStatus)
           },

@@ -42,21 +42,46 @@
 
 {% if (data['usertype'] == "Probation user") %}
 
-      {{ mojSubNavigation({
+    {{ mojSubNavigation({
         label: "Sub navigation",
-        items: [{
+        items: [
+         {
           text: "Search for a form",
           href: "dashboard?searchresults=false&search="
-          
-        }, {
-          text: "Draft forms",
+        },
+        {
+          text: "My forms",
           href: "#",
           active: true
+        },
+        {
+          text: "My teams forms",
+          href: "dashboard3"
         }]
       }) }}
 
 
           {% include "/includes/draft.html" %}
+
+{% elseif (data['usertype'] == "Court user") %}
+
+   {{ mojSubNavigation({
+        label: "Sub navigation",
+        items: [{
+          text: "My forms",
+          href: "dashboard"
+        }, 
+        {
+          text: "Search for a form",
+          href: "#3",
+          active: true
+
+        }]
+      }) }}
+
+
+     {% include "/includes/search.html" %}
+
 
 
 {% else %}    
@@ -64,9 +89,14 @@
       {{ mojSubNavigation({
         label: "Sub navigation",
         items: [{
-          text: "Draft forms",
+          text: "My forms",
           href: "dashboard"
-        }, {
+        }, 
+        {
+          text: "My teams forms",
+          href: "dashboard3"
+        },
+        {
           text: "Search for a form",
           href: "#3",
           active: true
