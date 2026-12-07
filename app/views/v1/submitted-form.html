@@ -680,7 +680,7 @@
             title: {
               text: "Electronic monitoring required"
             },
-            href: ("monitoring-conditions/check-answers-view" if data['section-4-complete'] == 'true' else "monitoring-conditions/monitoring-needed-check"),
+            href: ("monitoring-conditions/check-answers-view" if data['section-4-complete'] == 'true' else "monitoring-conditions/pause-delete"),
             classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'Yes'),
             status: (completedStatus if data['section-4-complete'] == 'true' else incompleteStatus)
           },
@@ -834,8 +834,8 @@
             {% elseif (data['view-variation'] == 'cancelled') %}
 
              {{ govukButton({
-            text: "Make a copy of this form",
-            classes: "govuk-button--secondary",
+            text: "Make changes to this form",
+            classes: "govuk-button",
             href: "hard-stop-ended"
             }) }}
 
@@ -1179,7 +1179,7 @@
                     <div class="moj-timeline__item">
 
                       <div class="moj-timeline__header">
-                        <h2 class="moj-timeline__title">Monitoring ended</h2>
+                        <h2 class="moj-timeline__title">Changes submitted</h2>
 
                         <p class="moj-timeline__byline">by Joe Bloggs</p>
 

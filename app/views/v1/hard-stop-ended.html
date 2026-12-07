@@ -19,7 +19,7 @@
      
  {% if (data['view-variation'] == 'cancelled') %}
 
-    Are you sure that you want to make a copy of the EMO application form for David Murphy?
+   You can't make changes to this form for David Murphy because it has ended
 
  {% else %} 
 
@@ -46,14 +46,30 @@
 
             <p>If the device wearer has been recalled to prison and is being re-released you can make a copy of the form and submit it.</p>
 
+             <div class="govuk-!-margin-top-5">
+       <div class="govuk-button-group">     
+
+
+         {{ govukButton({
+              text: "Make a copy of this form",
+              href: 'org-details-change?new-form?section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false&view=none&newform=false',
+              classes: "govuk-button"
+            }) }}
+
+            {{ govukButton({
+              text: "Cancel",
+              href: 'submitted-form',
+              classes: "govuk-button--secondary"
+            }) }}
+
+      </div>
+    </div>
+
  {% else %} 
   
       <p>Your application form and attachments failed to submit. This was due to a technical problem. For more information <a href="https://ministryofjustice.github.io/hmpps-electronic-monitoring-create-an-order-docs/problems-submitting-forms.html#problems-submitting-forms">View the guidance (opens in a new tab)</a>.</p>
 
       <p>If the technical problem has been fixed you can make a copy the form and resubmit it.</p>
-
- {% endif %} 
-
 
        <div class="govuk-!-margin-top-5">
        <div class="govuk-button-group">     
@@ -73,6 +89,11 @@
 
       </div>
     </div>
+
+ {% endif %} 
+
+
+      
 
       </div>
  
