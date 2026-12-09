@@ -1380,7 +1380,7 @@ router.post('/altcur-address', function(request, response) {
     } else if (view == "false"){
         response.redirect("/v1/monitoring-conditions/check-answers-view")     
     } else {
-        response.redirect("/v1/monitoring-conditions/altcur/type")
+        response.redirect("/v1/monitoring-conditions/altcur/dates")
     }
 })
 
@@ -1389,7 +1389,7 @@ router.post('/altcur-postcode', function(request, response) {
 })
 
 router.post('/altcur-dates', function(request, response) {
-    response.redirect('/v1/monitoring-conditions/altcur/address')
+    response.redirect('/v1/monitoring-conditions/altcur/type')
 })
 
 router.post('/altcur-add-curfew-period', function(request, response) {
