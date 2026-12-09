@@ -1,0 +1,80 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+ Enter the curfew hours - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      
+
+      <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">Electronic monitoring required</span>
+        Enter the curfew hours
+      </h1>
+
+<p>If multiple curfews are required per day you can add additional time periods below.</p>
+
+
+       <form class="form" action="/altcur-different-days" method="post">
+
+        {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+        {% set dayKey = day | lower %}
+        {% set startName = 'altcur-' + dayKey + '-start' %}
+        {% set endName = 'altcur-' + dayKey + '-end' %}
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" aria-describedby="curfew-times-hint-{{ dayKey }}">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+              {{ day }}
+            </legend>
+            <div id="curfew-times-hint-{{ dayKey }}" class="govuk-hint">
+              Enter times as HH:MM, for example 19:00 to 07:00
+            </div>
+            <div class="govuk-date-input">
+              <div class="govuk-date-input__item">
+                <label class="govuk-label govuk-date-input__label" for="{{ dayKey }}-start-time">Start time</label>
+                <input class="govuk-input govuk-date-input__input govuk-input--width-5" id="{{ dayKey }}-start-time" name="{{ startName }}" type="text" value="{{ data[startName] }}" aria-describedby="curfew-times-hint-{{ dayKey }}">
+              </div>
+              <div class="govuk-date-input__item govuk-!-margin-bottom-2" aria-hidden="true">
+                <span class="govuk-body">to</span>
+              </div>
+              <div class="govuk-date-input__item">
+                <label class="govuk-label govuk-date-input__label" for="{{ dayKey }}-end-time">End time</label>
+                <input class="govuk-input govuk-date-input__input govuk-input--width-5" id="{{ dayKey }}-end-time" name="{{ endName }}" type="text" value="{{ data[endName] }}" aria-describedby="curfew-times-hint-{{ dayKey }}">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+        <button class="govuk-button govuk-button--secondary" type="button">
+          Add another curfew period<span class="govuk-visually-hidden"> for {{ day }}</span>
+        </button>
+        {% endfor %}
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save and continue"
+        }) }}
+
+        {{ govukButton({
+          text: "Save as draft",
+          href: '../new-form',
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+  Do you want to use the standard curfew times for the curfew timetable? - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="/altcur-type" method="post">
+
+
+   <span class="govuk-caption-l">Electronic monitoring required</span>
+          
+
+            {% set addressChoice = "at " + (data['contactaddressLine1'] or "123 Carter Bar") + " or " + data['altcur-2nd-address-line1'] %}
+            {{ govukRadios({
+              classes: "govuk-radios",
+              name: "altcur-type",
+              fieldset: {
+                legend: {
+                  text: "What are the curfew hours?",
+                  isPageHeading: true,
+                   classes: "govuk-fieldset__legend--l"
+                }
+              },
+               hint: {
+              text: ""
+            },
+              items: [
+               
+                {
+                  value: "7to7",
+                  checked: (true if data['altcur-type'] == '7to7'),
+                  text: ("7pm to 7am, Monday to Sunday, " + addressChoice if data['altcur-2nd-address'] == 'true' else "7pm–7am, Monday to Sunday")
+                },
+                {
+                  value: "9to6",
+                  checked: (true if data['altcur-type'] == '9to6'),
+                  text: ("9pm to 6am, Monday to Sunday, " + addressChoice if data['altcur-2nd-address'] == 'true' else "9pm–6am, Monday to Sunday")
+                },
+                {
+                  value: "9to7",
+                  checked: (true if data['altcur-type'] == '9to7'),
+                  text: ("9pm to 7am, Monday to Sunday, " + addressChoice if data['altcur-2nd-address'] == 'true' else "9pm–7am, Monday to Sunday")
+                },
+                {
+                  value: "custom",
+                  checked: (true if data['altcur-type'] == 'custom'),
+                  html: "Create a custom timetable"
+                }
+              ]
+            }) }}  
+
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save and continue"
+        }) }}
+
+        {{ govukButton({
+          text: "Save as draft",
+          href: ('../submitted-form' if data['view'] == 'false' else '../new-form' ),
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

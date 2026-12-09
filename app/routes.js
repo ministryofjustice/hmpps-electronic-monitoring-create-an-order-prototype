@@ -1369,6 +1369,90 @@ router.post('/user-type', function(request, response) {
 
 
 
+/* Routes for alternative curfew flow, Ben Dec 2026. Can be deleted if no longer needed */
+
+router.post('/altcur-address', function(request, response) {
+
+    var curfewaddressquestion = request.session.data['altcur-address-question']
+    var view = request.session.data['view']
+    if (curfewaddressquestion == "Yes"){
+        response.redirect("/v1/monitoring-conditions/altcur/postcode")
+    } else if (view == "false"){
+        response.redirect("/v1/monitoring-conditions/check-answers-view")     
+    } else {
+        response.redirect("/v1/monitoring-conditions/altcur/dates")
+    }
+})
+
+router.post('/altcur-postcode', function(request, response) {
+    response.redirect('/v1/monitoring-conditions/altcur/address?altcur-2nd-address=true')
+})
+
+router.post('/altcur-dates', function(request, response) {
+    response.redirect('/v1/monitoring-conditions/altcur/type')
+})
+
+router.post('/altcur-add-curfew-period', function(request, response) {
+    const periodCount = Number(request.session.data['altcur-period-count'] || 1)
+    if (periodCount !== 1) {
+        return response.status(400).send('Invalid curfew period count')
+    }
+
+    request.session.data['altcur-period-count'] = 2
+    response.redirect('/v1/monitoring-conditions/altcur/same-everyday')
+})
+
+router.post('/altcur-remove-curfew-period', function(request, response) {
+    const data = request.session.data
+    const periodCount = Number(data['altcur-period-count'] || 1)
+    const removedPeriod = Number(request.body['altcur-remove-period'])
+    if (!Number.isSafeInteger(periodCount) || periodCount < 2 || removedPeriod !== 2) {
+        return response.status(400).send('Invalid curfew period')
+    }
+
+    delete data['altcur-start-time-2']
+    delete data['altcur-end-time-2']
+    delete data['altcur-remove-period']
+    data['altcur-period-count'] = 1
+
+    response.redirect('/v1/monitoring-conditions/altcur/same-everyday')
+})
+
+router.post('/altcur-type', function(request, response) {
+    var altcurType = request.session.data['altcur-type']
+    if (altcurType == "custom") {
+        response.redirect('/v1/monitoring-conditions/altcur/days')
+    } else {
+        response.redirect('/v1/monitoring-conditions/altcur/check-timetable')
+    }
+})
+
+router.post('/altcur-days', function(request, response) {
+
+    var altcurday = request.session.data['altcur-day']
+    if (altcurday == "everydaysame"){
+        response.redirect("/v1/monitoring-conditions/altcur/same-everyday") 
+    } else if (altcurday == "weekendsplit"){
+        response.redirect("/v1/monitoring-conditions/altcur/weekend-split")     
+    } else {
+        response.redirect("/v1/monitoring-conditions/altcur/different-days")
+    }
+})
+
+router.post('/altcur-same-everyday', function(request, response) {
+    response.redirect('/v1/monitoring-conditions/altcur/check-timetable')
+})
+
+router.post('/altcur-weekend-split', function(request, response) {
+    response.redirect('/v1/monitoring-conditions/altcur/check-timetable')
+})
+
+router.post('/altcur-different-days', function(request, response) {
+    response.redirect('/v1/monitoring-conditions/altcur/check-timetable')
+})
+
+
+
 
 
 

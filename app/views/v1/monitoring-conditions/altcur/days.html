@@ -1,0 +1,74 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+  Do the same curfew hours apply every day? - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="/altcur-days" method="post">
+
+
+   <span class="govuk-caption-l">Electronic monitoring required</span>
+          
+
+            {{ govukRadios({
+              classes: "govuk-radios",
+              name: "altcur-day",
+              fieldset: {
+                legend: {
+                  text: "Do the same curfew hours apply every day?",
+                  isPageHeading: true,
+                   classes: "govuk-fieldset__legend--l"
+                }
+              },
+               hint: {
+              text: ""
+            },
+              items: [
+               
+                {
+                  value: "everydaysame",
+                  checked: (true if data['altcur-day'] == 'everydaysame'),
+                  html: "Every day is the same"
+                },
+                {
+                  value: "weekendsplit",
+                  checked: (true if data['altcur-day'] == 'weekendsplit'),
+                  html: "Weekday (Monday&ndash;Friday) and weekend (Saturday&ndash;Sunday) split"
+                },
+                {
+                  value: "differentdays",
+                  checked: (true if data['altcur-day'] == 'differentdays'),
+                  html: "Different hours on different days"
+                }
+              ]
+            }) }}  
+
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save and continue"
+        }) }}
+
+        {{ govukButton({
+          text: "Save as draft",
+          href: ('../submitted-form' if data['view'] == 'false' else '../new-form' ),
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

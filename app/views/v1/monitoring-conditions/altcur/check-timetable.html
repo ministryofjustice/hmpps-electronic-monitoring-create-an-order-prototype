@@ -1,0 +1,210 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+Check the curfew timetable - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">Electronic monitoring required</span>
+      Check the curfew timetable
+    </h1>
+
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+      {% if (data['altcur-type'] == "7to7") or (data['altcur-type'] == "9to6") or (data['altcur-type'] == "9to7") %}
+
+      {# For standard hours:
+      ============================================================ #}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable details
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Monday&ndash;Sunday<br />
+          {% if (data['altcur-type'] == "7to7") %} 19:00&ndash;07:00 {% endif %}
+          {% if (data['altcur-type'] == "9to6") %} 21:00&ndash;06:00 {% endif %}
+          {% if (data['altcur-type'] == "9to7") %} 21:00&ndash;07:00 {% endif %}
+          <br />
+          at {{ data['contactaddressLine1'] or "123 Carter Bar" }}, {{ data['contactaddressTown'] or "Glossop" }}, {{
+          data['contactaddressCounty'] or "High Peak" }}, {{ data['contactaddressPostcode'] or "SK22 2NG "}}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="type">Change<span class="govuk-visually-hidden"> What is the type of the order?
+            </span></a>
+        </dd>
+      </div>
+
+      {% endif %}
+
+      {% if (data['altcur-type'] == "custom") and (data['altcur-day'] == "everydaysame") %}
+
+
+
+      {# For custom hours with the same schedule every day:
+      ============================================================ #}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable type
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Custom timetable
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="type">Change<span class="govuk-visually-hidden"> What is the type of the order?
+            </span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable days
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Every day the same
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="days">Change<span class="govuk-visually-hidden"> What are the timetable days?
+            </span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable details
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Monday&ndash;Sunday<br />
+          {{ data['altcur-start-time-1'] }}&ndash;{{ data['altcur-end-time-1'] }}
+          <br />
+          at {{ data['contactaddressLine1'] or "123 Carter Bar" }}, {{ data['contactaddressTown'] or "Glossop" }}, {{
+          data['contactaddressCounty'] or "High Peak" }}, {{ data['contactaddressPostcode'] or "SK22 2NG "}}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="same-everyday">Change<span class="govuk-visually-hidden"> What is the type of the order?
+            </span></a>
+        </dd>
+      </div>
+
+      {% endif %}
+
+
+
+      {# For custom hours with a weekend split:
+      ============================================================ #}
+      {% if (data['altcur-type'] == "custom") and (data['altcur-day'] == "weekendsplit") %}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable type
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Custom timetable
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="type">Change<span class="govuk-visually-hidden"> What is the type of the order?
+            </span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable days
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Weekday/weekend split
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="days">Change<span class="govuk-visually-hidden"> What are the timetable days?
+            </span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Timetable details
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Monday&ndash;Friday<br />
+          {{ data['altcur-monfri-start'] }}&ndash;{{ data['altcur-monfri-end'] }}
+          <br />
+          at {{ data['contactaddressLine1'] or "123 Carter Bar" }}, {{ data['contactaddressTown'] or "Glossop" }}, {{
+          data['contactaddressCounty'] or "High Peak" }}, {{ data['contactaddressPostcode'] or "SK22 2NG "}}
+            <br />
+            <br />
+          Saturday&ndash;Sunday<br />
+          {{ data['altcur-satsun-start'] }}&ndash;{{ data['altcur-satsun-end'] }}
+          <br />
+          at {{ data['contactaddressLine1'] or "123 Carter Bar" }}, {{ data['contactaddressTown'] or "Glossop" }}, {{
+          data['contactaddressCounty'] or "High Peak" }}, {{ data['contactaddressPostcode'] or "SK22 2NG "}}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="weekend-split">Change<span class="govuk-visually-hidden"> What is the type of the order?
+            </span></a>
+        </dd>
+      </div>
+
+      {% endif %}
+
+      {# For custom hours on different days #}
+      {% if (data['altcur-type'] == "custom") and (data['altcur-day'] == "differentdays") %}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Timetable type</dt>
+        <dd class="govuk-summary-list__value">Custom timetable</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="type">Change<span class="govuk-visually-hidden"> timetable type</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Timetable days</dt>
+        <dd class="govuk-summary-list__value">Different hours on different days</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="days">Change<span class="govuk-visually-hidden"> timetable days</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Timetable details</dt>
+        <dd class="govuk-summary-list__value">
+          {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+          {% set dayKey = day | lower %}
+          {% set startName = 'altcur-' + dayKey + '-start' %}
+          {% set endName = 'altcur-' + dayKey + '-end' %}
+          <p class="govuk-body{% if loop.last %} govuk-!-margin-bottom-0{% endif %}">
+            {{ day }}<br>
+            {{ data[startName] }}&ndash;{{ data[endName] }}<br>
+            at {{ data['contactaddressLine1'] or "123 Carter Bar" }}, {{ data['contactaddressTown'] or "Glossop" }},
+            {{ data['contactaddressCounty'] or "High Peak" }}, {{ data['contactaddressPostcode'] or "SK22 2NG "}}
+          </p>
+          {% endfor %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="different-days">Change<span class="govuk-visually-hidden"> timetable details</span></a>
+        </dd>
+      </div>
+
+      {% endif %}
+
+    </dl>
+
+
+    <div class="govuk-button-group">
+    </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

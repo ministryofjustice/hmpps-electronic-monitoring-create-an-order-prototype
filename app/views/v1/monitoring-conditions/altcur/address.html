@@ -1,0 +1,109 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+ Curfew monitoring addresses - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">Electronic monitoring required</span>
+        Curfew addresses
+      </h1>
+
+      <form class="form" action="/altcur-address" method="post">
+
+          <dl class="govuk-summary-list">
+
+           
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                  Contact address
+                </dt>
+                <dd class="govuk-summary-list__value">
+
+
+                  <p class="govuk-body">
+                    {{ data['contactaddressLine1'] or "123 Carter Bar" }}<br>
+                    {{ data['contactaddressTown'] or "Glossop" }}<br>
+                    {{ data['contactaddressCounty'] or "High Peak" }}<br>
+                    {{ data['contactaddressPostcode'] or "SK22 2NG "}}<br>
+                  </p>
+                </dd>
+                <dd class="govuk-summary-list__actions">
+                  <ul class="govuk-summary-list__actions-list">
+                 
+                  </ul>
+                </dd>
+              </div>
+            
+              {% if data['altcur-2nd-address'] == "true" %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">{{ data['altcur-2nd-address-name'] }}</dt>
+                  <dd class="govuk-summary-list__value">
+                    <p class="govuk-body">
+                      {{ data['altcur-2nd-address-line1'] }}<br>
+                      {{ data['altcur-2nd-address-town'] }}<br>
+                      {{ data['altcur-2nd-address-postcode'] }}
+                    </p>
+                  </dd>
+                </div>
+              {% endif %}
+            </dl>
+
+
+
+          {{ govukRadios({
+            classes: "govuk-radios--inline",
+            name: "altcur-address-question",
+            fieldset: {
+              legend: {
+                text: "Are there any other addresses where the device wearer will be during curfew hours?",
+               classes: "govuk-fieldset__legend--s"
+              }
+            },
+            items: [
+           
+              {
+                value: "Yes",
+                text: "Yes"
+              },
+              {
+                value: "No",
+                checked: (true if data['altcur-address-question'] == 'No'),
+                text: "No"
+              }
+            ]
+          }) }}
+
+<input type="hidden" id="sectionid" name="altcur-sectionid" value="Electronic monitoring required">
+<input type="hidden" id="postcodetype" name="altcur-postcodetype" value="curfew">
+
+       
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save and continue"
+        }) }}
+
+        {{ govukButton({
+          text: "Save as draft",
+          href: '../submitted-form' if data['view'] == 'false' else '../new-form',
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}
