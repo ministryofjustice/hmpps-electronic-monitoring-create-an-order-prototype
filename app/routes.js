@@ -1246,7 +1246,7 @@ router.post('/hard-stop', function(request, response) {
         response.redirect("/v1/variations/hard-stop?equipment=false") 
    
     } else {
-        response.redirect("/v1/org-details-change?view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false")
+        response.redirect("/v1/org-details-change?view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false&section-7-complete=false")
     }
 })
 
@@ -1254,7 +1254,7 @@ router.post('/sr-address', function(request, response) {
 
     var sraddress = request.session.data['sr-address']
     if (sraddress == "Yes"){
-        response.redirect("/v1/org-details-change?view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false&sr-type=I need monitoring equipment reinstalled or checked")     
+        response.redirect("/v1/org-details-change?view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false&section-7-complete=false&sr-type=I need monitoring equipment reinstalled or checked")     
     } else {
         response.redirect("/v1/variations/sr-question3?sr-address=No")
     }
