@@ -1,0 +1,330 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+  Check your answers - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">About the order</span>
+        Check your answers
+      </h1>
+
+
+      <form class="form" action="../new-form?section-7-complete=true" method="post">
+
+       
+
+
+
+       {% if (data['usertype'] == "Probation user") %}   
+
+        <h2 class="govuk-heading-m">Order type</h2>
+      
+         <dl class="govuk-summary-list govuk-!-margin-bottom-9">     
+     <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Which type of order has electronic monitoring as one of its conditions?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-type'] or 'Release from prison' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-information?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+            </dd>
+          </div>
+        </dl>
+
+          {% endif %}  
+
+          <!--
+
+        {% if (data['order-type'] == "Release from prison")   %}    
+
+         <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             Is the device wearer on a Home Detention Curfew (HDC)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['hdc'] or 'Yes' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-hdc?cya4=true">Change<span class="govuk-visually-hidden"> What are the conditions of the order? </span></a>
+            </dd>
+          </div>
+
+          {% endif  %}
+
+          {% if (data['order-type'] == "Release from prison") and (data['hdc'] == "Yes")   %}  
+
+            <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             What type of sentence has the device wearer been given?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['sentencetype'] or 'Standard Determinate Sentence' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-sentence-type?cya4=true">Change<span class="govuk-visually-hidden"> What are the conditions of the order? </span></a>
+            </dd>
+          </div>
+
+
+          {% endif  %}
+
+            <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What is the order type description?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-description'] or 'Domestic Abuse Perpetrators on Licence (DAPOL)' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-description?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+            </dd>
+          </div>
+
+
+          {% if (data['order-type'] == "Release from prison")   %}    
+
+           <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             What condition is the monitoring part of?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-condition'] or 'Licence condition' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-conditions?cya4=true">Change<span class="govuk-visually-hidden"> What are the conditions of the order? </span></a>
+            </dd>
+          </div>
+
+
+           <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+            Has the device wearer been released on a Presumptive Risk Assessed Release Review (P-RARR)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['prarr'] or 'No' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="order-prarr?cya4=true">Change<span class="govuk-visually-hidden"> Is the device wearer being released under P-RARR? </span></a>
+            </dd>
+          </div>
+
+         {% endif  %}
+
+     
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What is the order type?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-type'] or 'Release from prison' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-information?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+            </dd>
+          </div>     -->
+
+        {% if (data['order-type'] == "Post release") or (data['order-type'] == "Community") or (data['order-type'] == "Pre trial") %}   
+
+
+    <h2 class="govuk-heading-m">Order information</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+
+         <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             What type of sentence has the device wearer been given?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-sentence'] or 'Standard Determinate Sentence' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-sentence?cya4=true">Change<span class="govuk-visually-hidden"> What are the conditions of the order? </span></a>
+            </dd>
+          </div> 
+
+           {% endif  %}
+
+          {% if (data['order-type'] == "Post release") and (data['order-sentence'] == "Standard Determinate Sentence")   %}  
+
+         <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             Is the device wearer on a Home Detention Curfew (HDC)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['hdc'] or 'Yes' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-hdc?cya4=true">Change<span class="govuk-visually-hidden"> What are the conditions of the order? </span></a>
+            </dd>
+          </div>
+
+
+            <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What pathfinder or programme is the device wearer part of?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-description'] or 'Domestic Abuse Perpetrators on Licence (DAPOL)' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-pilots?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+            </dd>
+          </div>
+
+              {% if (data['notifying-org'] == "Probation service") %} 
+
+                <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Are you submitting this form because DAPOL was missed in error at point of release?
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ data['dapol'] or 'No' }}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="../otd-old/order-dapol?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+              </dd>
+            </div>
+
+           {% endif  %}
+
+           {% if (data['order-description'] == "GPS acquisitive crime") %} 
+
+                <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Which police force area does the device wearer live in? 
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ data['region-eligibility'] or 'Durham' }}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="../otd-old/order-aq-region?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+              </dd>
+            </div>
+
+           {% endif  %}
+
+           {% if (data['order-description'] == "GPS acquisitive crime")   %} 
+
+           <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                What type of acquisitive crime offence did the device wearer commit?
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ data['order-aq'] or 'Theft from a Vehicle' }}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="../otd-old/order-aq?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+              </dd>
+            </div>
+
+           {% endif  %}
+
+          {% endif  %}
+
+
+          {% if (data['order-type'] == "Civil") %}  
+
+
+    <h2 class="govuk-heading-m">Order information</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+
+            <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What pilot project is the device wearer part of?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-description'] or 'Domestic Abuse Protection Order (DAPO)' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-pilot?cya4=true">Change<span class="govuk-visually-hidden"> What is the type of the order? </span></a>
+            </dd>
+          </div>
+
+        </dl>
+
+          {% endif  %}
+
+       
+
+          {% if (data['order-sentence'] == "Detention and Training Order (DTO)") or (data['order-sentence'] == "Youth Rehabilitation Order (YRO)") or (data['order-type'] == "Pre trial") %}  
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+            Is the device wearer on the Intensive Supervision and Surveillance Programme (ISSP)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['issp'] or 'No' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-issp?cya4=true">Change<span class="govuk-visually-hidden"> Is the device wearer being released under P-RARR? </span></a>
+            </dd>
+          </div>  
+      
+
+          {% endif  %}
+
+             {% if (data['order-type'] == "Post release") %}    
+
+       
+
+           <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+            Has the device wearer been released on a Presumptive Risk Assessed Release Review (P-RARR)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['prarr'] or 'No' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="../otd-old/order-prarr?cya4=true">Change<span class="govuk-visually-hidden"> Is the device wearer being released under P-RARR? </span></a>
+            </dd>
+          </div>
+
+         {% endif  %}
+
+        </dl>
+
+ 
+         
+        
+
+
+ 
+
+
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Save and go to next section",
+          href: ("../monitoring-conditions/check-answers?section-7-complete=true" if data['section-4-complete'] == 'true' else "../monitoring-conditions/monitoring-details?section-7-complete=true")
+        }) }}
+
+        {{ govukButton({
+          text: "Save as draft",
+          classes: "govuk-button--secondary"
+        }) }}
+
+        
+
+
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,236 @@
+{% extends "layouts/moj-level2.html" %}
+
+{% block pageTitle %}
+  Check your answers - Electronic Monitoring
+{% endblock %}
+
+{% block beforeContent %}
+<a href="#" action="action" class="govuk-back-link" onclick="window.history.go(-1); return false;">Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        {% set html %}
+        <p class="govuk-notification-banner__heading">
+         You are viewing a submitted form. 
+        </p>
+
+        
+      {% endset %}
+
+      {% set htmlcancelled %}
+           <!--  <p class="govuk-notification-banner__heading">
+          You are viewing an ended order. This order ended on the 22 December 2024.
+        </p>-->
+        <p class="govuk-notification-banner__heading">
+          You are viewing a submitted form. 
+        </p>
+      {% endset %}
+
+       {% set htmlfail %}
+        <p class="govuk-notification-banner__heading">
+         This form failed to submit on 14 December 2024. This was due to a technical problem. For more information <a href="https://ministryofjustice.github.io/hmpps-electronic-monitoring-create-an-order-docs/problems-submitting-forms.html#problems-submitting-forms">View the guidance (opens in a new tab)</a>.
+        </p>
+      {% endset %}
+
+
+          {% if (data['view-variation'] == 'cancelled') %}
+
+           {{ govukNotificationBanner({
+              html: htmlcancelled
+            }) }}
+
+              {% elseif (data['view-variation'] == 'fail') %}
+
+           {{ govukNotificationBanner({
+              html: htmlfail
+            }) }}
+
+         {% elseif (data['view'] == 'true') %} 
+
+                
+
+              <!--    {{ govukNotificationBanner({
+                      html: html
+                    }) }}-->
+
+          {% endif %}
+    
+         {% include "/includes/aba-banner.html" %}
+          
+    
+
+      {% if (data['view'] == 'true') %}
+
+        <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">About the order</span>
+        View answers
+      </h1>
+
+
+      {% else %}
+
+        <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">About the order</span>
+        Check your answers
+      </h1>
+
+
+      {% endif %}
+
+      <form class="form" action="../submitted-form?section-4-complete=true" method="post">
+
+       
+   {% if (data['usertype'] !== 'Home Office user') %}
+
+    <h2 class="govuk-heading-m">Order information</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+        
+        
+           <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What type of sentence has the device wearer been given?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-sentence'] or 'Standard Determinate Sentence' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>
+            <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+           Is the device wearer on a Home Detention Curfew (HDC)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['hdc'] or 'Yes' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+               {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What pathfinder or programme is the device wearer part of?
+            </dt>
+            <dd class="govuk-summary-list__value">
+             They are not part of any of these pilots
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>
+     <!--             <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              What condition is the monitoring part of?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['order-conditions'] or 'Licence conditions' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>-->
+         
+     
+         
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+             Is the device wearer on the Intensive Supervision and Surveillance Programme (ISSP)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['issp'] or 'No' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>
+
+         
+
+           <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+           Has the device wearer been released on a Presumptive Risk Assessed Release Review (P-RARR)?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['prarr'] or 'No' }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if (data['view'] == 'true') %}
+                 <a class="govuk-link" href="#"><span class="govuk-visually-hidden"> </span></a>
+                {% else %}
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> </span></a>                  
+                {% endif %}
+            </dd>
+          </div>
+
+           </dl>
+
+           {% endif %}
+
+
+
+
+
+      <div class="govuk-button-group">
+          {% if (data['view'] == 'true') %}
+
+      <!--    {{ govukButton({
+          text: "Go to next section",
+          href: "../installation/check-answers-view"
+        }) }}-->
+
+           {{ govukButton({
+          text: "Return to main form menu",
+          href: "../submitted-form",
+          classes: "govuk-button"
+        }) }}
+               
+
+         {% else %}
+     <!--    {{ govukButton({
+          text: "Save and go to next section",
+          href: "../installation/check-answers-view?section-4-complete=true"
+        }) }}-->
+
+          {{ govukButton({
+          text: "Save and return to main form menu",
+          href: "../submitted-form?section-7-complete=true",
+          classes: "govuk-button"
+        }) }}
+                
+          {% endif %}
+
+
+
+      </div>
+ 
+    </form>
+
+    </div>
+  </div>
+{% endblock %}

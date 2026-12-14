@@ -13,11 +13,15 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-     <form class="form" action="monitoring-needed?cya4=true&?cvl-incomplete=no&cvl=yes&change=true&cvlgap=false" method="post">
 
 
-         <h1 class="govuk-heading-l">
+         
       <span class="govuk-caption-l">Electronic monitoring required</span>
+
+
+  {% if (data['newversionlicence'] == "False") %}
+
+  <h1 class="govuk-heading-l">
        Matching licence found
        </h1>
 
@@ -25,11 +29,52 @@
 
           <p>This licence was approved on 25 October 2026 at 2:34pm.</p> 
 
-         <div class="govuk-inset-text">
-  Monitoring conditions from this licence have been automatically copied into your order. You will need to check these carefully before submitting.<br><br>
+       <form class="form" action="check-answers-view?cya4=true&?cvl-incomplete=no&cvl=yes&change=true&cvlgap=false&section-5-complete=true" method="post">
 
-  In particular, check that any Exclusion zones copied in can be electronically monitored. For example, "all Tesco stores in the UK" cannot be monitored electronically. 
+
+ <div class="govuk-inset-text">
+ This order already contains the monitoring conditions from this licence.
 </div>
+
+{% elseif (data['newversionlicence'] == "None") %}
+
+          <h1 class="govuk-heading-l">
+               No licence found
+               </h1>
+
+               <p>We did not find a licence record for this person on CVL.</p>
+
+
+             <form class="form" action="monitoring-needed?cya4=true&?cvl-incomplete=no&cvl=yes&change=true&cvlgap=false" method="post">
+
+
+         <div class="govuk-inset-text">
+         You need to manually add any changes to the monitoring conditions from the licence.
+        </div>
+
+
+{% else %}
+
+    <h1 class="govuk-heading-l">
+           Matching licence found
+           </h1>
+
+           <p>We found a licence record for this person on CVL.</p>
+
+              <p>This licence was approved on 25 October 2026 at 2:34pm.</p> 
+
+         <form class="form" action="monitoring-needed?cya4=true&?cvl-incomplete=no&cvl=yes&change=true&cvlgap=false" method="post">
+
+
+
+      <div class="govuk-inset-text">
+      Monitoring conditions from this licence have been automatically copied into your order. You will need to check these carefully before submitting.<br><br>
+
+      In particular, check that any Exclusion zones copied in can be electronically monitored. For example, "all Tesco stores in the UK" cannot be monitored electronically. 
+    </div>
+
+
+{% endif %}
 
 
   <!--  

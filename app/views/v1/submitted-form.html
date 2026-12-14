@@ -275,6 +275,13 @@
             href: ("device-wearer/check-answers-view"),
             status: ( completedStatus if data['section-1-complete'] == 'true' else tocheckStatus)
           },
+             {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
+            status: ( completedStatus if data['section-7-complete'] == 'true' else tocheckStatus)
+          },
           {
             title: {
               text: "Electronic monitoring required"
@@ -314,11 +321,19 @@
             href: ("organisation/check-answers-view"),
              status: ( viewStatus)
           },
+         
           {
             title: {
               text: "About the device wearer"
             },
             href: ("device-wearer/check-answers-view"),
+            status: (viewStatus)
+          },
+             {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
             status: (viewStatus)
           },
           {
@@ -417,11 +432,19 @@
             href: ("organisation/check-answers-view"),
              status: ( viewStatus)
           },
+        
           {
             title: {
               text: "About the device wearer"
             },
             href: ("device-wearer/check-answers-view"),
+            status: (viewStatus)
+          },
+              {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
             status: (viewStatus)
           },
           {
@@ -473,12 +496,21 @@
             classes: ("govuk-visually-hidden" if data['usertype'] == 'Home Office user'),
             status: ( completedStatus if data['section-2-complete'] == 'true' else tocheckStatus)
           },
+         
           {
             title: {
               text: "About the device wearer"
             },
             href: ("device-wearer/check-answers-view"),
             status: ( completedStatus if data['section-1-complete'] == 'true' else tocheckStatus)
+          },
+            {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
+            classes: ("govuk-visually-hidden" if data['usertype'] == 'Home Office user'),
+            status: ( completedStatus if data['section-7-complete'] == 'true' else tocheckStatus)
           },
           {
             title: {
@@ -622,6 +654,13 @@
             href: ("device-wearer/check-answers-view"),
             status: ( completedStatus if data['section-1-complete'] == 'true' else tocheckStatus)
           },
+            {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
+            status: ( completedStatus if data['section-7-complete'] == 'true' else tocheckStatus)
+          },
           {
             title: {
               text: "Electronic monitoring required"
@@ -668,6 +707,13 @@
             href: ("device-wearer/check-answers-view"),
             status: ( completedStatus if data['section-1-complete'] == 'true' else tocheckStatus)
           },
+           {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
+            status: ( completedStatus if data['section-7-complete'] == 'true' else tocheckStatus)
+          },
           {
             title: {
               text: "Electronic monitoring required"
@@ -696,15 +742,15 @@
               text: "Additional documents"
             },
             href: ("attachments/check-answers-view" if data['section-5-complete'] == 'true' else "attachments/licence"),
-            classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'Yes'),
+            classes: ("govuk-visually-hidden" if data['newattachment'] == 'false'),
            status: ( completedSectionStatus if data['section-5-complete'] == 'true' else incompleteStatus)
           },
            {
             title: {
               text: "Additional documents"
             },
-            href: ("attachments/check-answers-view" if data['section-5-complete'] == 'true' else "attachments/licence"),
-            classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'No'),
+            href: ("attachments/check-answers-view" if data['section-5-complete'] == 'true' else "attachments/check-licence"),
+            classes: ("govuk-visually-hidden" if data['newattachment'] == 'true'),
            status: ( completedSectionStatus if data['section-5-complete'] == 'true' else incompleteStatus)
           },
           {
@@ -743,6 +789,13 @@
           },
            {
             title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers-view"),
+            status: ( completedStatus if data['section-7-complete'] == 'true' else tocheckStatus)
+          },
+           {
+            title: {
               text: "Electronic monitoring required"
             },
             href: ("monitoring-conditions/check-answers-view" if data['section-4-complete'] == 'true' else "monitoring-conditions/check-conditions"),
@@ -769,7 +822,7 @@
               text: "Additional documents"
             },
             href: ("attachments/check-answers-view"),
-            classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'Yes'),
+            classes: ("govuk-visually-hidden" if data['newattachment'] == 'true'),
            status: ( completedStatus if data['section-5-complete'] == 'true' else tocheckStatus)
           },
              {
@@ -777,7 +830,7 @@
               text: "Additional documents"
             },
             href: ("attachments/check-answers-view"  if data['section-5-complete'] == 'true' else "attachments/licence"),
-            classes: ("govuk-visually-hidden" if data['licenceupdate'] == 'No'),
+            classes: ("govuk-visually-hidden" if data['newattachment'] == 'false'),
            status: ( completedStatus if data['section-5-complete'] == 'true' else incompleteStatus)
           },
           {

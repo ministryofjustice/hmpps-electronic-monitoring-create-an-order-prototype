@@ -1069,7 +1069,7 @@ router.post('/type-change-areyousure', function(request, response) {
     } else if (usertype == "Home Office user"){
         response.redirect("/v1/variations/sr-question?view=false")     
      } else {
-        response.redirect("/v1/org-details-change?sr-address=false&view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false") 
+        response.redirect("/v1/org-details-change?sr-address=false&view=false&section-1-complete=false&section-2-complete=false&section-3-complete=false&section-4-complete=false&section-5-complete=false&section-6-complete=false&section-7-complete=false") 
     }
 })
 

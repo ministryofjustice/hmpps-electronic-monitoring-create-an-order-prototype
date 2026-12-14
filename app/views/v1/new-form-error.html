@@ -58,9 +58,11 @@
             title: {
               text: "About the Notifying and Responsible Organisations"
             },
+             classes: ("govuk-visually-hidden" if data['usertype'] == 'Home Office user'),
             href: ("#" if data['section-2-complete'] == 'true' else "organisation/org-details?cya2=false"),
             status: (completedStatus if data['section-2-complete'] == 'true' else incompleteStatus)
           },
+          
           {
             title: {
               text: "About the device wearer"
@@ -68,11 +70,19 @@
             href: ("#" if data['section-1-complete'] == 'true' else "device-wearer/identity-numbers?cya1=false"),
             status: (completedStatus if data['section-1-complete'] == 'true' else incompleteStatus)
           },
+            {
+            title: {
+              text: "About the order"
+            },
+            href: ("otd-old/check-answers" if data['section-7-complete'] == 'true' else "./otd-old/order-information?cya4=false"),
+            classes: ("govuk-visually-hidden" if data['usertype'] == 'Home Office user' or data['usertype'] == 'Court user'  ),
+            status: (completedStatus if data['section-7-complete'] == 'true' else incompleteStatus)
+          },
           {
             title: {
               text: "Electronic monitoring required"
             },
-            href: ("monitoring-conditions/check-answers" if data['section-4-complete'] == 'true' else "./otd-old/order-sentence?cya4=false&error=true&order-sentence=Extended Determinate Sentence&prarr=No&addressquestion=No&monitoringtype=Alcohol monitoring&monitoringtype2=Trail monitoring&monitoringtypeadded=Yes"),
+            href: ("monitoring-conditions/check-answers" if data['section-4-complete'] == 'true' else "monitoring-conditions/monitoring-needed?cya4=false&error=true&order-sentence=Extended Determinate Sentence&prarr=No&addressquestion=No&monitoringtype=Alcohol monitoring&monitoringtype2=Trail monitoring&monitoringtypeadded=Yes"),
             status: (completedStatus if data['section-4-complete'] == 'true' else errorStatus)
           }, 
           {
