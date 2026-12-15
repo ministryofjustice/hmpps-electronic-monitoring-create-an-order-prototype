@@ -820,7 +820,7 @@ router.post('/order-sentence', function(request, response) {
     } else if (ordersentence == "Detention and Training Order (DTO)") {
         response.redirect("/v1/otd-old/order-issp")      
     } else if (ordertype == "Community") {
-        response.redirect("/v1/monitoring-conditions/monitoring-details")        
+        response.redirect("/v1/otd-old/check-answers")        
     } else if (ordersentence == "Standard Determinate Sentence") {
         response.redirect("/v1/otd-old/order-hdc")
     } else {
@@ -1353,7 +1353,7 @@ router.post('/user-type', function(request, response) {
     if (usertype == "Prison user"){
         response.redirect("isr?order-type=Post release")  
     } else if (usertype == "Probation user") {
-        response.redirect("isr?order-type=Post release") 
+        response.redirect("isr?order-type=") 
     } else if (usertype == "Youth user") {
         response.redirect("start?order-type=Post release")  
     } else if (usertype == "Family court user") {

@@ -157,7 +157,22 @@
 
             {% elseif (data['view-variation'] == 'returned') %}
 
-         <p> This form has been returned. You need to review the reason it has been returned, make any necessary changes, and resubmit it.</p>
+         <p> This form was returned by EMS.</p>
+
+         <p> Return reason: <span class="govuk-body govuk-!-font-weight-bold">EM not stated on the licence</span></p>
+
+         <details class="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                More information
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p>There must be EM requirements stated on the licence to raise an EM order.</p>
+              <p>If the licence does not state any conditions or requirements to be electronically monitored, you will need to confirm with the Community Offender Manager (COM) if and what electronic monitoring conditions are required. </p>
+              <p>If electronic monitoring has been confirmed as a requirement, you will need to liaise with Probation to ensure the licence is amended. </p>
+            </div>
+          </details>
       
 
             {% else %}
@@ -901,13 +916,17 @@
               href: 'variations/edit-form-variation'
             }) }}
 
-             {{ govukButton({
+             <!--{{ govukButton({
             text: "View reason for return",
             classes: "govuk-button--secondary",
             href: "return-reason"
-            }) }}
+            }) }}-->
 
               <a class="govuk-link" href="submitted-form-all">View and download form</a>
+
+               <a class="govuk-link" href="delete-form">Delete form</a>
+
+                
               
         <!--    {{ govukButton({
             text: "Copy and send as new order",
@@ -925,6 +944,8 @@
             }) }}
 
                <a class="govuk-link" href="submitted-form-all">View and download form</a>
+
+                 <a class="govuk-link" href="delete-form">Delete form</a>
 
           
            {% else %}
@@ -987,11 +1008,13 @@
 
                   {% if (data['view-variation'] == 'returned') %}
 
-                     {{ govukButton({
+                     <a class="govuk-link" href="delete-form">Delete draft</a>
+
+                 <!--    {{ govukButton({
                       text: "View reason for return",
                       classes: "govuk-button--secondary",
                       href: "return-reason"
-                      }) }}
+                      }) }}-->
 
                  {% endif %}   
           
@@ -1004,11 +1027,14 @@
 
                  {% if (data['view-variation'] == 'returned') %}
 
-                     {{ govukButton({
+
+                 <a class="govuk-link" href="delete-form">Delete draft</a>
+
+                 <!--    {{ govukButton({
                       text: "View reason for return",
                       classes: "govuk-button--secondary",
                       href: "return-reason"
-                      }) }}
+                      }) }}-->
 
                  {% endif %}    
 
